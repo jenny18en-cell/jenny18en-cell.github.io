@@ -20,6 +20,10 @@
           <a href="#about">关于我</a>
           <a href="#projects">项目练习</a>
           <a href="#experience">实践经历</a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换至夜晚模式">
+            <span class="theme-icon" aria-hidden="true">☼</span>
+            <span class="theme-label">白天</span>
+          </button>
           <a class="nav-contact" href="#contact">联系我 <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
@@ -41,17 +45,21 @@
             <div class="hero-note"><span class="note-mark" aria-hidden="true"></span> 求职方向：AI 产品助理 · 信息安全支持</div>
           </div>
 
-          <div class="hero-visual" aria-label="韦祯的 3D Q 版形象">
+          <div class="hero-visual" role="group" aria-label="韦祯的 3D Q 版形象">
             <div class="avatar-stage">
-              <div class="avatar-accent" aria-hidden="true"></div>
-              <img id="avatar-still" src="assets/avatar-cutout.png" alt="穿白色上衣和棕色裙子的 3D Q 版小人" />
-              <img id="avatar-motion" data-src="assets/avatar-motion.gif" alt="3D Q 版小人转身并张开双臂" hidden />
-              <span class="avatar-label">我的 3D 小人设</span>
+              <div class="scene-sun" aria-hidden="true"></div>
+              <div class="scene-cloud scene-cloud-one" aria-hidden="true"></div>
+              <div class="scene-cloud scene-cloud-two" aria-hidden="true"></div>
+              <div class="scene-horizon" aria-hidden="true"></div>
+              <canvas id="avatar-canvas" role="button" aria-label="互动 3D 小人，点击或按回车让她挥手" tabindex="0"></canvas>
+              <img id="avatar-fallback" src="assets/avatar-cutout.png" alt="穿白色上衣和棕色裙子的 3D Q 版小人" />
+              <span class="avatar-label" id="avatar-label">3D 小分身 <span>·</span> 点我试试</span>
+              <span class="avatar-message" id="avatar-message" aria-live="polite">你好，我是韦祯</span>
             </div>
-            <button class="avatar-button" id="avatar-action" type="button" aria-controls="avatar-motion">
-              点我看小人动一下 <span aria-hidden="true">↗</span>
+            <button class="avatar-button" id="avatar-action" type="button" aria-controls="avatar-canvas">
+              让小人挥挥手 <span aria-hidden="true">↗</span>
             </button>
-            <p class="avatar-caption">点击后播放一小段动态</p>
+            <p class="avatar-caption">也可以用鼠标碰一碰她</p>
           </div>
         </section>
 
