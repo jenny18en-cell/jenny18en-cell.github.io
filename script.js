@@ -246,7 +246,7 @@ function makeCharacter(THREE, scene) {
 async function initAvatar() {
   if (!canvas || !stage) return;
   try {
-    const THREE = await import('./vendor/three.module.min.js');
+    const THREE = await import('./vendor/three.module.min.js?v=three-r187');
     const width = Math.max(stage.clientWidth, 1);
     const height = Math.max(stage.clientHeight, 1);
     const scene = new THREE.Scene();
