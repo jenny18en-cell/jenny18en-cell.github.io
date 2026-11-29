@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#fbfaf6" />
     <meta name="description" content="韦祯的个人主页，关注 AI 产品实践、信息安全支持与项目协作。" />
     <title>韦祯 · AI 产品与信息安全实践</title>
-    <link rel="stylesheet" href="styles.css?v=2026-11-29" />
-    <script src="script.js?v=2026-11-29" defer></script>
+    <link rel="stylesheet" href="styles.css?v=2026-11-29-c" />
+    <script src="script.js?v=2026-11-29-c" defer></script>
   </head>
   <body>
     <div class="site-shell">
@@ -31,7 +31,7 @@
       <main id="top">
         <section class="hero section-wrap" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="status-dot"></span> 2027 届 · 信息安全与管理 · 南昌</p>
+            <p class="eyebrow"><span class="status-dot"></span> 2027 届 · 信息安全与管理</p>
             <h1 id="hero-title">你好，我是<br /><span>韦祯</span></h1>
             <p class="hero-lede">把想法拆成小步骤，<br class="desktop-break" />再把它慢慢做出来。</p>
             <p class="hero-description">
@@ -40,26 +40,24 @@
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#projects">看看我做过什么 <span aria-hidden="true">↓</span></a>
-              <a class="button button-quiet" href="assets/weizhen-resume-public.pdf" target="_blank" rel="noreferrer">打开简历 <span aria-hidden="true">↗</span></a>
+              <a class="button button-quiet" href="#resume">预览我的简历 <span aria-hidden="true">↓</span></a>
             </div>
             <div class="hero-note"><span class="note-mark" aria-hidden="true"></span> 求职方向：AI 产品助理 · 信息安全支持</div>
           </div>
 
-          <div class="hero-visual" role="group" aria-label="韦祯的 3D Q 版形象">
-            <div class="avatar-stage">
+          <div class="hero-visual" role="group" aria-label="韦祯的 Q 版形象">
+            <div class="avatar-stage" id="avatar-stage">
               <div class="scene-sun" aria-hidden="true"></div>
               <div class="scene-cloud scene-cloud-one" aria-hidden="true"></div>
               <div class="scene-cloud scene-cloud-two" aria-hidden="true"></div>
               <div class="scene-horizon" aria-hidden="true"></div>
-              <canvas id="avatar-canvas" role="button" aria-label="互动 3D 小人，点击或按回车让她挥手" tabindex="0"></canvas>
-              <img id="avatar-fallback" src="assets/avatar-cutout.png" alt="穿白色上衣和棕色裙子的 3D Q 版小人" />
-              <span class="avatar-label" id="avatar-label">3D 小分身 <span>·</span> 点我试试</span>
-              <span class="avatar-message" id="avatar-message" aria-live="polite">你好，我是韦祯</span>
+              <span class="avatar-label">我的 Q 版形象 <i>·</i> 2027</span>
+              <canvas id="avatar-canvas" role="button" aria-label="互动角色卡，点击或按回车打招呼" tabindex="0"></canvas>
+              <img id="avatar-fallback" src="assets/avatar-cutout.png" alt="韦祯的全身 Q 版形象：深色长发、白色上衣、棕色裙子和白色靴子" />
+              <span class="avatar-message" id="avatar-message" aria-live="polite">嗨，我是韦祯</span>
             </div>
-            <button class="avatar-button" id="avatar-action" type="button" aria-controls="avatar-canvas">
-              让小人挥挥手 <span aria-hidden="true">↗</span>
-            </button>
-            <p class="avatar-caption">也可以用鼠标碰一碰她</p>
+            <div class="avatar-footnote"><span class="avatar-signal"></span><span>把想法拆成小步骤，再慢慢做出来</span><span class="avatar-footnote-mark">01 / 06</span></div>
+            <button class="avatar-action" id="avatar-action" type="button" aria-controls="avatar-canvas">点她打个招呼 <span aria-hidden="true">↗</span></button>
           </div>
         </section>
 
@@ -158,31 +156,67 @@
             </div>
             <p class="section-intro">角色练习和视觉尝试，放在一起慢慢整理。</p>
           </div>
-          <div class="gallery-track" aria-label="视觉作品，可左右滑动浏览">
-            <figure class="gallery-card">
-              <div class="gallery-image"><img src="assets/gallery/stage-outfit-character-views.jpeg" alt="粉色小猪舞台服装角色三视图" loading="lazy" /></div>
-              <figcaption><strong>舞台服装角色练习</strong><span>角色三视图</span></figcaption>
-            </figure>
-            <figure class="gallery-card">
-              <div class="gallery-image"><img src="assets/gallery/stage-outfit-poster.jpeg" alt="粉色小猪舞台服装主题海报" loading="lazy" /></div>
-              <figcaption><strong>角色主题海报</strong><span>视觉练习</span></figcaption>
-            </figure>
-            <figure class="gallery-card">
-              <div class="gallery-image"><img src="assets/gallery/fan-visual-poster.jpeg" alt="KAHO LEE 主题粉丝视觉作品" loading="lazy" /></div>
-              <figcaption><strong>KAHO LEE 主题图</strong><span>粉丝视觉记录</span></figcaption>
-            </figure>
-            <figure class="gallery-card">
-              <div class="gallery-image"><img src="assets/gallery/character-study.jpeg" alt="白发角色造型练习" loading="lazy" /></div>
-              <figcaption><strong>角色造型练习</strong><span>人物创作</span></figcaption>
-            </figure>
+          <div class="gallery-shell">
+            <div class="gallery-stage" id="gallery-stage" tabindex="0" aria-label="作品集轮播，用左右方向键或滑动切换">
+              <button class="gallery-card is-active" type="button" data-index="0" aria-label="显示舞台服装角色练习">
+                <img src="assets/gallery/stage-outfit-character-views.jpeg" alt="粉色小猪舞台服装角色三视图" loading="lazy" />
+              </button>
+              <button class="gallery-card" type="button" data-index="1" aria-label="显示角色主题海报">
+                <img src="assets/gallery/stage-outfit-poster.jpeg" alt="粉色小猪舞台服装主题海报" loading="lazy" />
+              </button>
+              <button class="gallery-card" type="button" data-index="2" aria-label="显示 KAHO LEE 主题图">
+                <img src="assets/gallery/fan-visual-poster.jpeg" alt="KAHO LEE 主题粉丝视觉作品" loading="lazy" />
+              </button>
+              <button class="gallery-card" type="button" data-index="3" aria-label="显示角色造型练习">
+                <img src="assets/gallery/character-study.jpeg" alt="白发角色造型练习" loading="lazy" />
+              </button>
+            </div>
+            <div class="gallery-toolbar">
+              <div class="gallery-current" id="gallery-caption" aria-live="polite">
+                <span class="gallery-count">01 <i>/ 04</i></span>
+                <span><strong>舞台服装角色练习</strong><small>角色三视图 · 视觉创作</small></span>
+              </div>
+              <div class="gallery-controls" aria-label="作品集控制">
+                <button id="gallery-prev" type="button" aria-label="上一张作品">←</button>
+                <div class="gallery-progress" id="gallery-progress" aria-label="选择作品">
+                  <button type="button" aria-label="第 1 张作品" aria-current="true"></button>
+                  <button type="button" aria-label="第 2 张作品"></button>
+                  <button type="button" aria-label="第 3 张作品"></button>
+                  <button type="button" aria-label="第 4 张作品"></button>
+                </div>
+                <button id="gallery-next" type="button" aria-label="下一张作品">→</button>
+              </div>
+            </div>
           </div>
-          <p class="swipe-hint"><span aria-hidden="true">←</span> 手机端左右滑动浏览 <span aria-hidden="true">→</span></p>
+          <p class="swipe-hint"><span aria-hidden="true">↔</span> 点击两侧作品，或用手指滑动切换</p>
+        </section>
+
+        <section class="section-wrap section-block resume-section" id="resume" aria-labelledby="resume-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">04 / 求职资料</p>
+              <h2 id="resume-title">我的简历</h2>
+            </div>
+            <p class="section-intro">先在页面里快速预览，点击简历图片可打开完整 PDF。</p>
+          </div>
+          <div class="resume-preview-card">
+            <a class="resume-thumbnail" href="assets/weizhen-resume-public.pdf" target="_blank" rel="noreferrer" aria-label="打开已遮蔽隐私信息的公开版简历 PDF">
+              <img src="assets/resume-preview.jpg" alt="韦祯公开版简历缩略预览，电话号码和现居地已遮蔽" loading="lazy" />
+              <span class="resume-view">点击查看 PDF <b aria-hidden="true">↗</b></span>
+            </a>
+            <div class="resume-copy">
+              <p class="resume-kicker">PDF · 1 页 · 公开版</p>
+              <h3>AI 产品助理<br />信息安全支持</h3>
+              <p>电话号码和现居地已打码，邮箱保留，方便招聘方联系。</p>
+              <a class="resume-email" href="mailto:jenny_nny@163.com">jenny_nny@163.com <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </section>
 
         <section class="section-wrap section-block experience-section" id="experience" aria-labelledby="experience-title">
           <div class="section-heading">
             <div>
-              <p class="section-kicker">04 / 实践记录</p>
+              <p class="section-kicker">05 / 实践记录</p>
               <h2 id="experience-title">实践与学习</h2>
             </div>
             <p class="section-intro">我会把做过的事、学到的经验和还在进行的练习都认真记下来。</p>
@@ -217,7 +251,7 @@
         </section>
 
         <section class="section-wrap personal-note" aria-labelledby="personal-title">
-          <div class="note-label">05 / 日常</div>
+          <div class="note-label">06 / 日常</div>
           <div>
             <p class="section-kicker">工作之外</p>
             <h2 id="personal-title">慢热，也喜欢新鲜事</h2>
@@ -228,12 +262,11 @@
 
         <section class="section-wrap contact-section" id="contact" aria-labelledby="contact-title">
           <div class="contact-copy">
-            <p class="section-kicker">06 / 欢迎联系</p>
+            <p class="section-kicker">07 / 欢迎联系</p>
             <h2 id="contact-title">一起把好点子<br /><span>做成真的。</span></h2>
             <p>如果你想聊 AI 小项目、实习机会或团队协作，欢迎给我写邮件。</p>
-            <a class="button button-light" href="mailto:jenny_nny@163.com">给我发邮件 <span aria-hidden="true">↗</span></a>
+            <a class="contact-email" href="mailto:jenny_nny@163.com">jenny_nny@163.com <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="contact-side" aria-hidden="true"><span>韦祯</span><span>南昌 · 2027</span></div>
         </section>
       </main>
 
@@ -245,3 +278,4 @@
     </div>
   </body>
 </html>
+
