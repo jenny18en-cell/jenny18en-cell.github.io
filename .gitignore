@@ -1,3 +1,23 @@
+# 本地预览与内部文件
+serve.py
+PROGRESS.md
+tmp/
+
+# 实验性 3D 资产（未上线）
+assets/weizhen-3d.glb
+assets/weizhen-character.blend
+assets/avatar-motion.gif
+assets/avatar-idle.png
+assets/avatar-side.png
+assets/avatar-back.png
+assets/avatar-wave.png
+avatar-real3d.js
+avatar3d.js
+vendor/GLTFLoader.js
+vendor/BufferGeometryUtils.js
+vendor/SkeletonUtils.js
+
+# 旧素材
 assets/avatar.png
 assets/avatar-cutout-check.png
 assets/avatar-motion.mp4
