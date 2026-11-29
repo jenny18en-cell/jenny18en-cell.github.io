@@ -17,7 +17,7 @@ python -m http.server 8000
 - 页面文字和可访问标签在 `index.html`。
 - 页面样式、手机横向滑动和昼夜主题在 `styles.css`。
 - `script.js` 绘制了可跟随鼠标、点击挥手的程序化 3D Q 版形象；如果浏览器无法使用 WebGL，会显示透明底角色图作为后备。
-- Three.js 0.187.0 使用本地固定版本文件 `vendor/three.module.min.js`，MIT 许可见 `vendor/THREE-LICENSE.txt`。
+- Three.js 0.187.0 使用本地文件 `vendor/three.module.min.js` 和配套核心模块 `vendor/three.core.min.js`，MIT 许可见 `vendor/THREE-LICENSE.txt`。
 - 作品照片、角色后备图和隐藏手机号的公开简历都在 `assets/`。
 - 作品区在桌面端按网格展示，在手机端可左右滑动。
 
