@@ -1,8 +1,8 @@
 // 首屏 3D 人物：骨骼 Idle + 头部跟随鼠标 + 点击跳一下
 // 加载失败或 WebGL 不可用时，保留原来的 2D 立绘作为兜底。
 import * as THREE from 'three';
-import { GLTFLoader } from './vendor/GLTFLoader.js';
-import { DRACOLoader } from './vendor/DRACOLoader.js';
+import { GLTFLoader } from './vendor/GLTFLoader.js?v=8';
+import { DRACOLoader } from './vendor/DRACOLoader.js?v=8';
 
 (function () {
   const stage = document.querySelector('.hero-stage');
