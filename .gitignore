@@ -2,7 +2,6 @@
 serve.py
 PROGRESS.md
 tmp/
-
 # 实验性 3D 资产（未上线）
 assets/weizhen-3d.glb
 assets/weizhen-character.blend
@@ -16,9 +15,23 @@ avatar3d.js
 vendor/GLTFLoader.js
 vendor/BufferGeometryUtils.js
 vendor/SkeletonUtils.js
-
 # 旧素材
 assets/avatar.png
 assets/avatar-cutout-check.png
 assets/avatar-motion.mp4
 assets/weizhen-resume.pdf
+# 设计与过程文档（本地保留，不发布）
+docs/
+# Blender 工程文件（本地编辑用）
+tools/*.blend
+tools/*.blend1
+# 3D 源文件（体积大，本地保留）
+assets/weizhen-hunyuan-2m.glb
+tools/_basecolor*.jpg
+tools/*.blend*
+# 3D 源文件与中间产物（只保留网页用的 assets/weizhen-bone.glb）
+assets/weizhen-hunyuan-*.glb
+assets/weizhen-rig.glb
+tools/_*.jpg
+tools/_*.png
+# 本地预览 / 临时脚本

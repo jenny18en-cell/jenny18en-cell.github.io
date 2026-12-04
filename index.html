@@ -7,12 +7,21 @@
     <meta name="description" content="韦祯的个人主页：AI 产品实践、信息安全支持、网页原型与视觉作品。" />
     <title>韦祯 · 把想法做成可以触碰的小世界</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f0bdc9'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%232a202d' font-family='serif'%3E%E9%9F%A6%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" href="assets/weizhen-bone.glb?v=7" as="fetch" crossorigin />
     <link rel="preload" href="assets/sakura-night.jpg" as="image" />
-    <link rel="stylesheet" href="styles.css?v=2026-11-29-v6" />
-    <script src="script.js?v=2026-11-29-v4" defer></script>
-    <script src="avatar.js?v=2026-11-29-v4" defer></script>
+    <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/avatar-hero.webp?v=3" as="image" />
+    <link rel="stylesheet" href="styles.css?v=2026-12-03-v28" />
+    <script src="script.js?v=2026-12-03-v23" defer></script>
+    <script src="avatar.js?v=2026-12-01-v1" defer></script>
+    <script src="hero.js?v=2026-12-03-v13" defer></script>
+    <script src="interact.js?v=2026-12-01-v1" defer></script>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
   </head>
   <body>
+    <script>document.body.classList.add('hero-loading');</script>
     <div class="world-bg" aria-hidden="true">
       <div class="world-image"></div>
       <div class="world-shade"></div>
@@ -45,44 +54,25 @@
               <a class="btn btn-light" href="#projects">看看我做过什么 <span aria-hidden="true">↓</span></a>
               <a class="btn btn-glass" href="#resume">预览简历 <span aria-hidden="true">↗</span></a>
             </div>
-
-            <div class="photo-stack-wrap reveal">
-              <div class="photo-stack" aria-label="三张作品小照片，点击可放大">
-                <button class="stack-photo work-btn" type="button" data-work="0" aria-label="放大查看舞台服装角色练习">
-                  <img src="assets/gallery/stage-outfit-character-views.jpeg" alt="" /><span>角色练习</span>
-                </button>
-                <button class="stack-photo work-btn" type="button" data-work="2" aria-label="放大查看 KAHO LEE 主题图">
-                  <img src="assets/gallery/fan-visual-poster.jpeg" alt="" /><span>视觉尝试</span>
-                </button>
-                <button class="stack-photo work-btn" type="button" data-work="1" aria-label="放大查看角色主题海报">
-                  <img src="assets/gallery/stage-outfit-poster.jpeg" alt="" /><span>海报作品</span>
-                </button>
-              </div>
-              <a class="stack-caption" href="#works">一些最近的小作品 <span>→</span></a>
-            </div>
           </div>
 
-          <div class="hero-stage reveal" id="avatar-stage" role="group" aria-label="个人形象位，正在制作中">
+          <div class="hero-stage reveal" id="avatar-stage" role="group" aria-label="韦祯的个人形象">
             <div class="avatar-halo" aria-hidden="true"></div>
-            <div class="avatar-shadow" aria-hidden="true"></div>
-            <div class="avatar-motion is-placeholder" id="avatar-motion" aria-label="个人形象正在制作中">
-              <div class="avatar-placeholder" role="img" aria-label="个人形象占位图，正式形象制作中">
-                <span class="ph-glow" aria-hidden="true"></span>
-                <span class="ph-mark" aria-hidden="true">WZ</span>
-                <span class="ph-label">形象制作中</span>
+            <div class="avatar-floor" id="avatar-floor" aria-hidden="true"></div>
+            <div class="avatar-tilt" id="avatar-tilt">
+              <div class="avatar-jump" id="avatar-jump">
+                <img class="avatar-figure" id="avatar-figure" src="assets/avatar-hero.webp?v=3"
+                  alt="韦祯的 Q 版 3D 形象：黑长直、米白针织毛衣、棕色百褶裙、白色短靴" width="713" height="1100" />
               </div>
             </div>
-
-            <div class="chip chip-a" style="--depth: 1.2"><span>2027 届本科生</span><strong>信息安全与管理</strong></div>
-            <div class="chip chip-b" style="--depth: 1.6"><span>正在寻找</span><strong>AI 产品助理 · 信息安全支持</strong></div>
-            <div class="avatar-message" id="avatar-message" aria-live="polite">嗨，我是韦祯</div>
-            <p class="stage-hint">个人形象 · 制作中</p>
+            <div class="avatar-say" id="avatar-say" aria-live="polite"></div>
+            <div class="chip chip-b" data-depth="16"><span>正在寻找</span><strong>AI 产品助理 · 信息安全支持</strong></div>
           </div>
         </div>
         <div class="hero-foot">
-          <span>CHARACTER IN PROGRESS</span>
+          <span>WEIZHEN — PORTFOLIO</span>
           <a href="#about">往下慢慢看 <span aria-hidden="true">↓</span></a>
-          <span>PORTFOLIO · 2026</span>
+          <span>TURNING IDEAS INTO THINGS · 2026</span>
         </div>
       </section>
 
@@ -119,7 +109,7 @@
               <li>AI 产品助理 · 信息安全支持</li>
             </ul>
             <div class="skill-groups">
-              <div class="skill-group"><h3>AI 工具</h3><p>Claude Code · GPT · DeepSeek · Trae<br />豆包工作 · 即梦</p></div>
+              <div class="skill-group"><h3>AI 工具</h3><p>Claude Code · GPT · DeepSeek Harness<br />Work Buddy · Trae · 即梦 · 豆包工作</p></div>
               <div class="skill-group"><h3>语言与基础</h3><p>HTML / CSS / JS · Python · MySQL · Linux</p></div>
               <div class="skill-group"><h3>安全与办公</h3><p>TCP/IP · Web 安全基础 · Excel</p></div>
             </div>
@@ -147,18 +137,18 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-visual visual-table" aria-hidden="true"><div class="mini-sheet"><div class="sheet-head">公益机构需求清单</div><div class="sheet-row"><span>使用场景</span><i></i><b>已梳理</b></div><div class="sheet-row"><span>智能体测试</span><i></i><b>跟进中</b></div><div class="sheet-row"><span>问题记录</span><i></i><b>已复盘</b></div><div class="sheet-foot">需求 · 测试 · 迭代</div></div></div>
-            <div class="project-copy"><div class="project-topline"><span>02 / 团队协作</span><time>进行中</time></div><h3>抖音校园「AI 向善」实战营</h3><p>用多维表格梳理公益机构的痛点和优先级，协助搭建智能体、记录测试问题，并跟进修复与迭代。</p><div class="project-bottom"><div class="tags"><span>需求整理</span><span>测试跟进</span></div><span class="pr-status"><i></i>项目进行中</span></div></div>
+            <div class="project-visual visual-shot"><img src="assets/gallery/workbench-story.jpg" alt="公益机构内容生产台的故事线编辑界面" loading="lazy" /></div>
+            <div class="project-copy"><div class="project-topline"><span>02 / 团队协作</span><time>进行中</time></div><h3>抖音校园「AI 向善」实战营</h3><p>用多维表格梳理公益机构的痛点和优先级，协助搭建智能体、记录测试问题，并跟进修复与迭代；工作台已跑通「一个主题 → 多条 IP 条漫」的生产流程。</p><div class="project-bottom"><div class="tags"><span>需求整理</span><span>测试跟进</span></div><a class="pr-link" href="#works-deck" data-work-jump="4">看工作台截图 ↓</a></div></div>
           </article>
 
           <article class="project-card reveal">
-            <div class="project-visual visual-game" aria-hidden="true"><div class="game-window"><span class="game-label">TRAE / GAME LAB</span><div class="game-orb"></div><div class="game-ground"><i></i><i></i><i></i></div><small> playable demo · debugging </small></div></div>
-            <div class="project-copy"><div class="project-topline"><span>03 / 训练营练习</span><time>2026.11 — 至今</time></div><h3>抖音小游戏 Demo</h3><p>参加 TRAE 官方训练营第三期，使用抖音插件完成可运行 Demo，目前正在继续调试操作手感和界面细节。</p><div class="project-bottom"><div class="tags"><span>Trae</span><span>小游戏</span></div><span class="pr-status"><i></i>持续迭代</span></div></div>
+            <div class="project-visual visual-shot visual-shot--tall"><img src="assets/gallery/game-ice-level.jpg" alt="抖音小游戏冰雪关卡界面" loading="lazy" /></div>
+            <div class="project-copy"><div class="project-topline"><span>03 / 训练营练习</span><time>2026.11 — 至今</time></div><h3>抖音小游戏 Demo</h3><p>参加 TRAE 官方训练营第三期，使用抖音插件完成可运行 Demo，目前正在继续调试操作手感和界面细节。</p><div class="project-bottom"><div class="tags"><span>Trae</span><span>小游戏</span></div><a class="pr-link" href="#works-deck" data-work-jump="3">看关卡截图 ↓</a></div></div>
           </article>
 
           <article class="project-card reveal">
             <div class="project-visual visual-poster"><img src="assets/gallery/stage-outfit-poster.jpeg" alt="舞台服装角色主题海报局部" loading="lazy" /></div>
-            <div class="project-copy"><div class="project-topline"><span>04 / AI 视觉创作</span><time>2026.11</time></div><h3>AI 形象与海报</h3><p>参加抖音 WOW-DESIGN 设计比赛，用 AI 完成「小火人」形象三视图与海报，尝试把同一个角色延展到不同画面。</p><div class="project-bottom"><div class="tags"><span>即梦</span><span>视觉尝试</span></div><a class="pr-link" href="#works">作品见下方 ↓</a></div></div>
+            <div class="project-copy"><div class="project-topline"><span>04 / AI 视觉创作</span><time>2026.11</time></div><h3>AI 形象与海报</h3><p>参加抖音 WOW-DESIGN 设计比赛，用 AI 完成「小火人」形象三视图与海报，尝试把同一个角色延展到不同画面。</p><div class="project-bottom"><div class="tags"><span>即梦</span><span>参赛作品</span></div><a class="pr-link" href="#works-deck" data-work-jump="0">看形象与海报 ↓</a></div></div>
           </article>
         </div>
       </section>
@@ -167,21 +157,20 @@
       <section class="section" id="works" aria-labelledby="works-title">
         <div class="section-head reveal">
           <div><p class="kicker">03 / VISUAL NOTES</p><h2 id="works-title">做过的一些小作品</h2></div>
-          <p class="section-intro">按住拖动或左右滑动，慢慢看。轻点作品仍可放大。</p>
+          <p class="section-intro">叠起来的一摞，往左右拨一张，或者点后面那张把它翻上来。点最上面那张放大。</p>
         </div>
-        <div class="works-viewport" tabindex="0" role="region" aria-label="可左右滑动的作品卡组">
-          <div class="works-grid">
-            <figure class="work reveal"><button class="work-btn" type="button" data-work="0" aria-label="放大查看：舞台服装角色练习"><img src="assets/gallery/stage-outfit-character-views.jpeg" alt="粉色小猪舞台服装角色三视图" loading="lazy" draggable="false" /></button><figcaption><strong>舞台服装角色练习</strong><span>角色三视图 · 视觉创作</span></figcaption></figure>
-            <figure class="work reveal"><button class="work-btn" type="button" data-work="1" aria-label="放大查看：角色主题海报"><img src="assets/gallery/stage-outfit-poster.jpeg" alt="粉色小猪舞台服装主题海报" loading="lazy" draggable="false" /></button><figcaption><strong>角色主题海报</strong><span>原创角色 · 海报练习</span></figcaption></figure>
-            <figure class="work reveal"><button class="work-btn" type="button" data-work="2" aria-label="放大查看：KAHO LEE 主题图"><img src="assets/gallery/fan-visual-poster.jpeg" alt="KAHO LEE 主题粉丝视觉作品" loading="lazy" draggable="false" /></button><figcaption><strong>KAHO LEE 主题图</strong><span>粉丝视觉 · 海报设计</span></figcaption></figure>
-            <figure class="work reveal"><button class="work-btn" type="button" data-work="3" aria-label="放大查看：角色造型练习"><img src="assets/gallery/character-study.jpeg" alt="白发角色造型练习" loading="lazy" draggable="false" /></button><figcaption><strong>角色造型练习</strong><span>角色绘制 · 风格探索</span></figcaption></figure>
-          </div>
+        <div class="works-deck" id="works-deck" tabindex="0" role="region" aria-label="作品叠图，左右拨动查看">
+          <figure class="deck-card" data-index="0"><button class="work-btn" style="background-image:url('assets/gallery/stage-outfit-character-views.jpeg')" type="button" data-work="0" aria-label="放大查看：小火人 · 三视图"><img src="assets/gallery/stage-outfit-character-views.jpeg" alt="粉色小火人（小猪）角色三视图" loading="lazy" draggable="false" /></button><figcaption><strong>小火人 · 三视图</strong><span>角色三视图 · 视觉创作</span><em class="work-src">项目 04 · 小火人形象</em></figcaption></figure>
+          <figure class="deck-card" data-index="1"><button class="work-btn" style="background-image:url('assets/gallery/stage-outfit-poster.jpeg')" type="button" data-work="1" aria-label="放大查看：「haohao」主题海报"><img src="assets/gallery/stage-outfit-poster.jpeg" alt="haohao 小猪角色主题海报" loading="lazy" draggable="false" /></button><figcaption><strong>「haohao」主题海报</strong><span>角色海报 · 完整画面</span><em class="work-src">项目 04 · 小火人形象</em></figcaption></figure>
+          <figure class="deck-card" data-index="2"><button class="work-btn" style="background-image:url('assets/gallery/fan-visual-poster.jpeg')" type="button" data-work="2" aria-label="放大查看：KAHO LEE 主题图"><img src="assets/gallery/fan-visual-poster.jpeg" alt="KAHO LEE 主题粉丝视觉作品" loading="lazy" draggable="false" /></button><figcaption><strong>KAHO LEE 主题图</strong><span>粉丝视觉 · 海报设计</span><em class="work-src">粉丝物料 · 视觉延展</em></figcaption></figure>
+          <figure class="deck-card" data-index="3"><button class="work-btn" style="background-image:url('assets/gallery/game-ice-level.jpg')" type="button" data-work="3" aria-label="放大查看：冰雪关卡 · 小游戏"><img src="assets/gallery/game-ice-level.jpg" alt="抖音小游戏冰雪关卡界面" loading="lazy" draggable="false" /></button><figcaption><strong>冰雪关卡 · 小游戏</strong><span>可玩 Demo · 界面调试</span><em class="work-src">项目 03 · 抖音小游戏</em></figcaption></figure>
+          <figure class="deck-card" data-index="4"><button class="work-btn" style="background-image:url('assets/gallery/workbench-home.jpg')" type="button" data-work="4" aria-label="放大查看：公益机构内容生产台"><img src="assets/gallery/workbench-home.jpg" alt="公益机构内容生产工作台首页" loading="lazy" draggable="false" /></button><figcaption><strong>公益机构内容生产台</strong><span>需求梳理 · 工作台 Demo</span><em class="work-src">项目 02 · 抖音 AI 向善</em></figcaption></figure>
         </div>
         <div class="works-controls">
-          <p><span class="drag-mark" aria-hidden="true">↔</span> DRAG TO EXPLORE</p>
+          <p><span class="drag-mark" aria-hidden="true">↔</span> DRAG TO FLIP</p>
           <div class="works-progress" aria-hidden="true"><i id="works-progress-bar"></i></div>
-          <span id="works-count" aria-live="polite">01 / 04</span>
-          <div class="works-arrows"><button id="works-prev" type="button" aria-label="上一组作品">←</button><button id="works-next" type="button" aria-label="下一组作品">→</button></div>
+          <span id="works-count" aria-live="polite">01 / 05</span>
+          <div class="works-arrows"><button id="works-prev" type="button" aria-label="上一张作品">←</button><button id="works-next" type="button" aria-label="下一张作品">→</button></div>
         </div>
       </section>
 
@@ -197,10 +186,32 @@
         </div>
 
         <ol class="timeline" id="experience">
-          <li class="timeline-item reveal"><div class="timeline-date">2026.07 — 08</div><div class="timeline-content"><h3>行政与信息安全助理</h3><span>海口树健帮科技有限公司 · 认知实习</span><p>负责办公网络与 Wi-Fi 巡检、弱口令加固与固件升级，排查电脑安全隐患；协助建立电子台账并开展安全使用培训。</p></div></li>
-          <li class="timeline-item reveal"><div class="timeline-date">2025</div><div class="timeline-content"><h3>AI 数据标注与提示词优化</h3><span>兼职</span><p>完成大模型数据标注、分类与交叉审核，按质检标准复核样本；参与回复质量评估，记录 Bad Case 并迭代提示词。</p></div></li>
-          <li class="timeline-item reveal"><div class="timeline-date">2027.06 毕业</div><div class="timeline-content"><h3>江西软件职业技术大学</h3><span>信息安全与管理 · 本科</span><p>学习计算机网络、数据库、Web 安全与 Python 等课程。获校级学业奖学金，通过计算机二级、普通话二级甲等。</p></div></li>
+          <li class="timeline-item reveal">
+            <div class="timeline-date">2026.07 — 08</div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div><h3>行政与信息安全助理</h3><span>海口树健帮科技有限公司 · 认知实习</span></div>
+                <ul class="timeline-tags"><li>网络巡检</li><li>弱口令加固</li><li>安全培训</li></ul>
+              </div>
+              <p>负责办公网络与 Wi-Fi 巡检、弱口令加固与固件升级，排查电脑安全隐患；协助建立电子台账并开展安全使用培训。</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-date">2025</div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div><h3>AI 数据标注与提示词优化</h3><span>兼职</span></div>
+                <ul class="timeline-tags"><li>数据标注</li><li>交叉审核</li><li>Bad Case 复盘</li></ul>
+              </div>
+              <p>完成大模型数据标注、分类与交叉审核，按质检标准复核样本；参与回复质量评估，记录 Bad Case 并迭代提示词。</p>
+            </div>
+          </li>
         </ol>
+        <div class="timeline-edu reveal">
+          <h3>江西软件职业技术大学</h3>
+          <span>信息安全与管理 · 本科 · 预计 2027.06 毕业</span>
+          <p>学习计算机网络、数据库、Web 安全与 Python 等课程。获校级学业奖学金，通过计算机二级、普通话二级甲等。</p>
+        </div>
       </section>
 
       <!-- 05 联系 -->
@@ -222,5 +233,10 @@
       <figure class="lb-figure"><img id="lightbox-img" src="" alt="" /><figcaption><strong id="lightbox-title"></strong><span id="lightbox-sub"></span><small id="lightbox-count"></small></figcaption></figure>
       <button class="lb-next" type="button" aria-label="下一张">→</button>
     </div>
+
+    <script type="module" src="hero3d.js?v=2026-12-04-v32"></script>
   </body>
 </html>
+
+
+

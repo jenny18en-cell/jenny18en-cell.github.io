@@ -72,134 +72,133 @@ avatarAction?.addEventListener('click', () => {
   window.dispatchEvent(new CustomEvent('avatar:greet'));
 });
 
-// ---------- 作品拖拽卡组 ----------
-const worksViewport = document.querySelector('.works-viewport');
-const worksTrack = document.querySelector('.works-grid');
-const workCards = Array.from(document.querySelectorAll('.work'));
+// ---------- 作品：叠图牌堆 ----------
+const deck = document.querySelector('#works-deck');
+const deckCards = deck ? Array.from(deck.querySelectorAll('.deck-card')) : [];
 const worksPrev = document.querySelector('#works-prev');
 const worksNext = document.querySelector('#works-next');
 const worksCount = document.querySelector('#works-count');
 const worksProgress = document.querySelector('#works-progress-bar');
-let workIndex = 0;
-let workOffset = 0;
-let workStartOffset = 0;
-let workStartX = 0;
-let workStartY = 0;
-let workLastX = 0;
-let workLastTime = 0;
-let workVelocity = 0;
-let workDragging = false;
-let workDidDrag = false;
-let workHorizontal = false;
+let deckIndex = 0;
+let deckDragging = false;
+let deckStartX = 0;
+let deckDx = 0;
+let deckMoved = false;
 
-function workMetrics() {
-  if (!worksViewport || !worksTrack || !workCards.length) return { step: 1, max: 0 };
-  const gap = parseFloat(getComputedStyle(worksTrack).gap) || 0;
-  return {
-    step: workCards[0].getBoundingClientRect().width + gap,
-    max: Math.max(0, worksTrack.scrollWidth - worksViewport.clientWidth + 16),
-  };
+function deckLayout(animate = true) {
+  if (!deckCards.length) return;
+  const n = deckCards.length;
+  deckCards.forEach((card, i) => {
+    const pos = (i - deckIndex + n) % n;
+    const dir = pos % 2 === 0 ? 1 : -1;
+    if (!animate) card.style.transition = 'none';
+    card.style.transform = 'translate3d(' + (pos * 10) + 'px, ' + (pos * 12) + 'px, 0) rotate(' + (dir * pos * 1.1) + 'deg) scale(' + (1 - pos * 0.045) + ')';
+    card.style.zIndex = String(n - pos);
+    card.style.opacity = pos > 2 ? '0' : '1';
+    card.style.pointerEvents = pos > 2 ? 'none' : 'auto';
+    card.classList.toggle('is-top', pos === 0);
+    if (!animate) requestAnimationFrame(() => { card.style.transition = ''; });
+  });
+  if (worksCount) worksCount.textContent = String(deckIndex + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+  if (worksProgress) worksProgress.style.width = (((deckIndex + 1) / n) * 100) + '%';
 }
 
-function paintWorks(animate = true) {
-  if (!worksTrack) return;
-  if (!animate) worksTrack.style.transition = 'none';
-  worksTrack.style.transform = `translate3d(${-workOffset}px,0,0)`;
-  if (!animate) requestAnimationFrame(() => { worksTrack.style.transition = ''; });
-  if (worksCount) worksCount.textContent = `${String(workIndex + 1).padStart(2, '0')} / ${String(workCards.length).padStart(2, '0')}`;
-  if (worksProgress) worksProgress.style.width = `${((workIndex + 1) / workCards.length) * 100}%`;
-  if (worksPrev) worksPrev.disabled = workIndex === 0;
-  if (worksNext) worksNext.disabled = workIndex === workCards.length - 1;
+function deckGo(delta) {
+  if (!deckCards.length) return;
+  deckIndex = (deckIndex + delta + deckCards.length) % deckCards.length;
+  deckLayout();
 }
 
-function goToWork(nextIndex, animate = true) {
-  const { step, max } = workMetrics();
-  workIndex = Math.max(0, Math.min(workCards.length - 1, nextIndex));
-  workOffset = Math.min(workIndex * step, max);
-  paintWorks(animate);
-}
+if (deck && deckCards.length) {
+  const topCard = () => deckCards[deckIndex];
 
-function endWorkDrag(event, cancelled = false) {
-  if (!workDragging) return;
-  workDragging = false;
-  worksViewport?.classList.remove('is-dragging');
-  if (!workHorizontal || cancelled) {
-    goToWork(workIndex);
-    return;
-  }
-  const { step } = workMetrics();
-  const projected = workOffset + workVelocity * 150;
-  let target = Math.round(projected / step);
-  target = Math.max(workIndex - 1, Math.min(workIndex + 1, target));
-  const delta = workOffset - workStartOffset;
-  if (Math.abs(delta) > 42) target = delta > 0 ? Math.max(target, workIndex + 1) : Math.min(target, workIndex - 1);
-  goToWork(target);
-  window.setTimeout(() => { workDidDrag = false; }, 0);
-}
+  deck.addEventListener('pointerdown', (event) => {
+    if (event.button !== undefined && event.button !== 0) return;
+    deckDragging = true;
+    deckMoved = false;
+    deckStartX = event.clientX;
+    deckDx = 0;
+    try { deck.setPointerCapture(event.pointerId); } catch (err) { /* 合成事件 */ }
+  });
 
-worksViewport?.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0) return;
-  const { step } = workMetrics();
-  workDragging = true;
-  workDidDrag = false;
-  workHorizontal = false;
-  workStartX = workLastX = event.clientX;
-  workStartY = event.clientY;
-  workStartOffset = workOffset;
-  workLastTime = performance.now();
-  workVelocity = 0;
-  workIndex = Math.min(workCards.length - 1, Math.round(workOffset / step));
-  worksViewport.setPointerCapture?.(event.pointerId);
-});
-worksViewport?.addEventListener('pointermove', (event) => {
-  if (!workDragging) return;
-  const dx = event.clientX - workStartX;
-  const dy = event.clientY - workStartY;
-  if (!workHorizontal && Math.hypot(dx, dy) > 7) {
-    if (Math.abs(dy) > Math.abs(dx)) {
-      endWorkDrag(event, true);
-      return;
+  deck.addEventListener('pointermove', (event) => {
+    if (!deckDragging) return;
+    deckDx = event.clientX - deckStartX;
+    if (Math.abs(deckDx) > 6) deckMoved = true;
+    const card = topCard();
+    if (!card) return;
+    card.style.transition = 'none';
+    card.style.zIndex = String(deckCards.length + 2);
+    card.style.transform = 'translate3d(' + (deckDx * 0.6) + 'px, ' + (Math.abs(deckDx) * 0.04) + 'px, 0) rotate(' + (deckDx * 0.03) + 'deg) scale(1)';
+  }, { passive: true });
+
+  function deckEnd() {
+    if (!deckDragging) return;
+    deckDragging = false;
+    const card = topCard();
+    if (card) card.style.transition = '';
+    if (Math.abs(deckDx) > 70) {
+      deckGo(deckDx < 0 ? 1 : -1);
+    } else {
+      deckLayout();
     }
-    workHorizontal = true;
-    workDidDrag = true;
-    worksViewport.classList.add('is-dragging');
+    deckDx = 0;
+    window.setTimeout(() => { deckMoved = false; }, 0);
   }
-  if (!workHorizontal) return;
-  event.preventDefault();
-  const { max } = workMetrics();
-  const now = performance.now();
-  const elapsed = Math.max(8, now - workLastTime);
-  workVelocity = (workLastX - event.clientX) / elapsed * 16;
-  workLastX = event.clientX;
-  workLastTime = now;
-  let next = workStartOffset - dx;
-  if (next < 0) next *= 0.28;
-  if (next > max) next = max + (next - max) * 0.28;
-  workOffset = next;
-  worksTrack.style.transform = `translate3d(${-workOffset}px,0,0)`;
-});
-worksViewport?.addEventListener('pointerup', (event) => endWorkDrag(event));
-worksViewport?.addEventListener('pointercancel', (event) => endWorkDrag(event, true));
-worksViewport?.addEventListener('click', (event) => {
-  if (!workDidDrag) return;
-  event.preventDefault();
-  event.stopPropagation();
-}, true);
-worksViewport?.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowLeft') { event.preventDefault(); goToWork(workIndex - 1); }
-  if (event.key === 'ArrowRight') { event.preventDefault(); goToWork(workIndex + 1); }
-});
-worksPrev?.addEventListener('click', () => goToWork(workIndex - 1));
-worksNext?.addEventListener('click', () => goToWork(workIndex + 1));
-window.addEventListener('resize', () => goToWork(workIndex, false));
-goToWork(0, false);
+
+  deck.addEventListener('pointerup', deckEnd);
+  deck.addEventListener('pointercancel', deckEnd);
+
+  deck.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); deckGo(-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); deckGo(1); }
+  });
+
+  deckCards.forEach((card, i) => {
+    card.addEventListener('click', (event) => {
+      if (deckMoved) { event.preventDefault(); event.stopPropagation(); return; }
+      if (i !== deckIndex) {
+        event.preventDefault();
+        event.stopPropagation();
+        deckIndex = i;
+        deckLayout();
+      }
+    }, true);
+  });
+
+  window.addEventListener('resize', () => deckLayout(false));
+  deckLayout(false);
+}
+worksPrev?.addEventListener('click', () => deckGo(-1));
+worksNext?.addEventListener('click', () => deckGo(1));
+
+// 项目卡 → 作品卡：跳到对应那张并高亮一下
+if (deck && deckCards.length) {
+  document.querySelectorAll('[data-work-jump]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const idx = Number(link.dataset.workJump);
+      if (!Number.isFinite(idx)) return;
+      event.preventDefault();
+      deckIndex = ((idx % deckCards.length) + deckCards.length) % deckCards.length;
+      deckLayout();
+      deck.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      try { deck.focus({ preventScroll: true }); } catch (err) { /* 忽略 */ }
+      const top = deckCards[deckIndex];
+      if (top) {
+        top.classList.add('is-flash');
+        window.setTimeout(() => top.classList.remove('is-flash'), 1400);
+      }
+    });
+  });
+}
 
 // ---------- 作品灯箱 ----------
 const works = [
-  { src: 'assets/gallery/stage-outfit-character-views.jpeg', title: '舞台服装角色练习', sub: '角色三视图 · 视觉创作' },
-  { src: 'assets/gallery/stage-outfit-poster.jpeg', title: '角色主题海报', sub: '原创角色 · 海报练习' },
+  { src: 'assets/gallery/stage-outfit-character-views.jpeg', title: '小火人 · 三视图', sub: '角色三视图 · 视觉创作' },
+  { src: 'assets/gallery/stage-outfit-poster.jpeg', title: '「haohao」主题海报', sub: '角色海报 · 完整画面' },
   { src: 'assets/gallery/fan-visual-poster.jpeg', title: 'KAHO LEE 主题图', sub: '粉丝视觉 · 海报设计' },
-  { src: 'assets/gallery/character-study.jpeg', title: '角色造型练习', sub: '角色绘制 · 风格探索' },
+  { src: 'assets/gallery/game-ice-level.jpg', title: '冰雪关卡 · 小游戏', sub: '可玩 Demo · 界面调试' },
+  { src: 'assets/gallery/workbench-home.jpg', title: '公益机构内容生产台', sub: '需求梳理 · 工作台 Demo' },
 ];
 const lightbox = document.querySelector('#lightbox');
 const lightboxImg = document.querySelector('#lightbox-img');
@@ -256,3 +255,4 @@ document.addEventListener('keydown', (event) => {
   else if (event.key === 'ArrowLeft') stepLightbox(-1);
   else if (event.key === 'ArrowRight') stepLightbox(1);
 });
+
