@@ -25,7 +25,29 @@ def fail(msg):
     sys.exit(1)
 
 
+def find_git():
+    """Git 可能不在 PATH 里（这台机器是便携版），按常见位置找一遍。"""
+    import shutil as _shutil
+    exe = _shutil.which('git')
+    if exe:
+        return exe
+    for cand in [
+        r'F:\AI\git\Git\cmd\git.exe',
+        r'C:\Program Files\Git\cmd\git.exe',
+        r'C:\Program Files (x86)\Git\cmd\git.exe',
+        os.path.expandvars(r'%LOCALAPPDATA%\Programs\Git\cmd\git.exe'),
+    ]:
+        if os.path.isfile(cand):
+            return cand
+    return 'git'
+
+
+GIT = find_git()
+
+
 def run(args):
+    if args and args[0] == 'git':
+        args = [GIT] + args[1:]
     print('> ' + ' '.join(args))
     p = subprocess.run(args, cwd=ROOT, text=True, capture_output=True)
     if p.stdout.strip():
