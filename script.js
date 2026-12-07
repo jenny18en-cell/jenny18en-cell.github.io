@@ -194,11 +194,11 @@ if (deck && deckCards.length) {
 
 // ---------- 作品灯箱 ----------
 const works = [
+  { src: 'assets/gallery/workbench-home.jpg', title: '公益机构内容生产台', sub: '需求梳理 · 工作台 Demo' },
+  { src: 'assets/gallery/game-ice-level.jpg', title: '冰雪关卡 · 小游戏', sub: '可玩 Demo · 界面调试' },
   { src: 'assets/gallery/stage-outfit-character-views.jpeg', title: '小火人 · 三视图', sub: '角色三视图 · 视觉创作' },
   { src: 'assets/gallery/stage-outfit-poster.jpeg', title: '「haohao」主题海报', sub: '角色海报 · 完整画面' },
   { src: 'assets/gallery/fan-visual-poster.jpeg', title: 'KAHO LEE 主题图', sub: '粉丝视觉 · 海报设计' },
-  { src: 'assets/gallery/game-ice-level.jpg', title: '冰雪关卡 · 小游戏', sub: '可玩 Demo · 界面调试' },
-  { src: 'assets/gallery/workbench-home.jpg', title: '公益机构内容生产台', sub: '需求梳理 · 工作台 Demo' },
 ];
 const lightbox = document.querySelector('#lightbox');
 const lightboxImg = document.querySelector('#lightbox-img');
