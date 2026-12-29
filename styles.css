@@ -325,6 +325,23 @@ body.show-fallback .avatar-figure { opacity: 1; transition: opacity .35s ease; }
 .timeline-edu > span { grid-column: 1; grid-row: 2; display: block; margin-top: 7px; color: var(--muted); font-size: 11px; }
 .timeline-edu p { grid-column: 2; grid-row: 1 / span 2; margin: 2px 0 0; max-width: 62ch; color: var(--muted); font-size: 12px; line-height: 1.85; }
 
+/* 证书 */
+.cert-block { margin-top: 28px; padding: 26px 34px 32px; border: 1px solid var(--line); border-radius: 20px; background: rgba(28, 20, 32, .26); backdrop-filter: blur(12px); }
+.cert-head .kicker { margin: 0; }
+.cert-head h3 { margin: 10px 0 6px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+.cert-head > p:last-child { margin: 0; color: var(--muted); font-size: 11px; }
+.cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.cert-card { display: block; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: zoom-in; }
+.cert-card img { display: block; width: 100%; aspect-ratio: 1132 / 1600; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 14px 30px rgba(8, 4, 12, .28); transition: transform .35s ease, box-shadow .35s ease; }
+.cert-card:hover img, .cert-card:focus-visible img { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(8, 4, 12, .36); }
+.cert-card span { display: block; padding: 12px 4px 0; }
+.cert-card strong { display: block; font-family: var(--serif); font-size: 15px; font-weight: 600; }
+.cert-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 10.5px; }
+@media (max-width: 560px) {
+  .cert-block { padding: 20px 22px 24px; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+
 /* 联系：仍然是同一个樱花世界 */
 .contact { padding-bottom: 100px; }
 .contact-card { padding: 74px 30px; border: 1px solid var(--line); border-radius: 30px; background: rgba(35,24,37,.3); backdrop-filter: blur(16px); text-align: center; }

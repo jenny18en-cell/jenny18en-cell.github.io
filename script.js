@@ -200,6 +200,11 @@ const works = [
   { src: 'assets/gallery/stage-outfit-poster.jpeg', title: '「haohao」主题海报', sub: '角色海报 · 完整画面' },
   { src: 'assets/gallery/fan-visual-poster.jpeg', title: 'KAHO LEE 主题图', sub: '粉丝视觉 · 海报设计' },
 ];
+const certs = [
+  { src: 'assets/certs/wowland-award-g07.jpg', title: '最佳方案奖', sub: 'WowLand AI 实战营 · 项目实践证明' },
+  { src: 'assets/certs/wowland-completion-wz.jpg', title: '结业证书', sub: 'WowLand AI 实战营 · 完成全部实践任务' },
+];
+let lightboxItems = works;
 const lightbox = document.querySelector('#lightbox');
 const lightboxImg = document.querySelector('#lightbox-img');
 const lightboxTitle = document.querySelector('#lightbox-title');
@@ -210,16 +215,18 @@ let lightboxIndex = 0;
 let lastFocused = null;
 
 function renderLightbox() {
-  const item = works[lightboxIndex];
+  const items = lightboxItems || works;
+  const item = items[lightboxIndex] || items[0];
   lightboxImg.src = item.src;
   lightboxImg.alt = `${item.title}，${item.sub}`;
   lightboxTitle.textContent = item.title;
   lightboxSub.textContent = item.sub;
-  lightboxCount.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
+  lightboxCount.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
 }
 
-function openLightbox(index) {
+function openLightbox(index, items) {
   if (!lightbox) return;
+  lightboxItems = items || works;
   lastFocused = document.activeElement;
   lightboxIndex = index;
   renderLightbox();
@@ -236,12 +243,16 @@ function closeLightbox() {
 }
 
 function stepLightbox(delta) {
-  lightboxIndex = (lightboxIndex + delta + works.length) % works.length;
+  const n = (lightboxItems || works).length;
+  lightboxIndex = (lightboxIndex + delta + n) % n;
   renderLightbox();
 }
 
 workButtons.forEach((button) => {
-  button.addEventListener('click', () => openLightbox(Number(button.dataset.work || 0)));
+  button.addEventListener('click', () => openLightbox(Number(button.dataset.work || 0), works));
+});
+document.querySelectorAll('.cert-card').forEach((button) => {
+  button.addEventListener('click', () => openLightbox(Number(button.dataset.cert || 0), certs));
 });
 lightbox?.querySelector('.lb-close')?.addEventListener('click', closeLightbox);
 lightbox?.querySelector('.lb-prev')?.addEventListener('click', () => stepLightbox(-1));
