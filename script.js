@@ -201,7 +201,7 @@ const works = [
   { src: 'assets/gallery/fan-visual-poster.jpeg', title: 'KAHO LEE 主题图', sub: '粉丝视觉 · 海报设计' },
 ];
 const certs = [
-  { src: 'assets/certs/wowland-award-g07.jpg', title: '最佳方案奖', sub: 'WowLand AI 实战营 · 项目实践证明' },
+  { src: 'assets/certs/wowland-award-g07.jpg?v=2', title: '最佳方案奖', sub: 'WowLand AI 实战营 · 项目实践证明' },
   { src: 'assets/certs/wowland-completion-wz.jpg', title: '结业证书', sub: 'WowLand AI 实战营 · 完成全部实践任务' },
 ];
 let lightboxItems = works;
